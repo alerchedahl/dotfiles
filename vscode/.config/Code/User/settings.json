@@ -1,7 +1,6 @@
 {
     "chat.disableAIFeatures": true,
     "editor.fontLigatures": true,
-    "editor.fontFamily": "'FiraCode Nerd Font', 'Droid Sans Mono', monospace",
     "security.workspace.trust.untrustedFiles": "open",
     "git.confirmSync": false,
     "workbench.startupEditor": "none",
@@ -10,5 +9,7 @@
     "terminal.integrated.cursorBlinking": true,
     "terminal.integrated.cursorStyleInactive": "none",
     "terminal.integrated.cursorWidth": 2,
-    "terminal.integrated.shellIntegration.decorationsEnabled": "never"
+    "terminal.integrated.shellIntegration.decorationsEnabled": "never",
+    "workbench.colorTheme": "Arctis Moon",
+    "editor.fontFamily": "'FiraCode Nerd Font Mono', 'Droid Sans Mono', monospace"
 }
