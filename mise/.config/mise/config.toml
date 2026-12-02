@@ -1,5 +1,7 @@
 [tools]
+delta = "latest"
 fzf = "latest"
 node = "lts"
+ripgrep = "latest"
 starship = "latest"
 zoxide = "latest"
