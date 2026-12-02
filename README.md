@@ -23,6 +23,12 @@ Install the declared tools, then open a new terminal:
 
     ~/.local/bin/mise install
 
+Install the font and theme used by the VS Code settings:
+
+    ./scripts/install-vscode-deps.sh
+
+See the prerequisites below before running this on a fresh machine.
+
 For an existing installation, install just the navigation tools with:
 
     ~/.local/bin/mise install fzf zoxide
@@ -68,6 +74,29 @@ and to color interactive staging with `git add -p`. In the pager, use `n`/`N`
 to move between diff sections and `q` to quit. Use `git --no-pager diff` for
 ordinary Git output. Personal overrides can go in `~/.gitconfig.local`.
 See the [delta configuration guide](https://dandavison.github.io/delta/configuration.html).
+
+## VS Code font and theme
+
+Install VS Code first and make sure its `code` command is available. On Fedora,
+install the font installer's other prerequisites with:
+
+    sudo dnf install curl unzip fontconfig coreutils
+
+Then run `./scripts/install-vscode-deps.sh`. It installs:
+
+- **FiraCode Nerd Font Mono**, all weights, from Nerd Fonts **3.5.1**, verified
+  against a pinned SHA-256 checksum. Fonts go into
+  `${XDG_DATA_HOME:-$HOME/.local/share}/fonts/FiraCode`, and the font cache is refreshed.
+- **Arctis** (`avidworks.arctis`) through the VS Code CLI, supplying **Arctis Moon**.
+  An already-installed extension is kept; a fresh installation uses the current
+  Marketplace version.
+
+The script can be rerun and does not require sudo. Stow still supplies the settings
+that select the font and theme; restart VS Code after installation.
+To update the font release, change both its version and checksum in the script.
+
+Sources: [Nerd Fonts releases](https://github.com/ryanoasis/nerd-fonts/releases),
+[Arctis extension](https://marketplace.visualstudio.com/items?itemName=avidworks.arctis).
 
 ## keyd
 
