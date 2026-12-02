@@ -10,9 +10,64 @@ Clone into:
 
     ~/code/dotfiles
 
-Then stow packages into the home directory:
+Install GNU Stow and mise first (the Bash configuration expects mise at
+`~/.local/bin/mise`). Then stow the home-directory packages:
 
-    stow -t "$HOME" bash
+    stow -t "$HOME" bash git mise starship vscode
+
+Run Stow from this repository. Each package mirrors paths under `$HOME`, so
+Stow links the files into place and edits here apply to the live configuration.
+Back up existing files if Stow reports conflicts; it will not overwrite them.
+
+Install the declared tools, then open a new terminal:
+
+    ~/.local/bin/mise install
+
+For an existing installation, install just the navigation tools with:
+
+    ~/.local/bin/mise install fzf zoxide
+
+## How it fits together
+
+- `bash`: Fedora's system defaults, local `~/.bashrc.d` snippets, history,
+  navigation options, and aliases. mise initializes before tools that depend
+  on its PATH; Starship initializes last to render the prompt.
+- `mise`: Node LTS, the Codex CLI, Starship, fzf, zoxide, ripgrep, and delta. Versions track
+  `lts`/`latest` for convenience rather than exact reproducibility.
+- `starship`: a compact prompt with custom success/error symbols and a shortened
+  directory path.
+- `git`: `main` as the initial branch, pruning on fetch, and LF normalization
+  on commit. Keep personal identity and machine-specific settings in
+  `~/.gitconfig.local`, which is included by the shared config.
+- `vscode`: editor appearance, terminal settings, and keyboard shortcuts.
+- `keyd`: system-level keyboard remapping, installed separately below.
+
+## Navigation and fuzzy search
+
+fzf's Bash integration provides `Ctrl-R` for history search, `Ctrl-T` to insert
+file paths, and `Alt-C` to select a directory. It uses `fzf --bash` (fzf 0.48.0
+or newer). See the [fzf documentation](https://github.com/junegunn/fzf#shell-integration).
+
+zoxide learns directories as you visit them. Use `z dotfiles` to jump to a
+matching frequent/recent directory, or `zi` to choose interactively with fzf.
+Visit directories with `cd` first to build up its history. See the
+[zoxide documentation](https://github.com/ajeetdsouza/zoxide).
+
+## Search and Git diffs
+
+For an existing installation, install the search and diff tools with:
+
+    ~/.local/bin/mise install ripgrep delta
+
+Use `rg 'pattern'` to search file contents or `rg --files` to list files.
+ripgrep respects `.gitignore` and skips hidden files by default; `rg --hidden`
+includes hidden files. See the [ripgrep documentation](https://github.com/BurntSushi/ripgrep).
+
+Git uses delta to highlight diffs in `git diff`, `git show`, and `git log -p`,
+and to color interactive staging with `git add -p`. In the pager, use `n`/`N`
+to move between diff sections and `q` to quit. Use `git --no-pager diff` for
+ordinary Git output. Personal overrides can go in `~/.gitconfig.local`.
+See the [delta configuration guide](https://dandavison.github.io/delta/configuration.html).
 
 ## keyd
 
