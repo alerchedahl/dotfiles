@@ -52,7 +52,10 @@ alias gp='git push'
 # Prefer readable output where supported
 alias grep='grep --color=auto'
 
-# fzf
+# mise provides the tools used by the integrations below.
+eval "$(~/.local/bin/mise activate bash)"
+
+# fzf: Ctrl-R history, Ctrl-T files, Alt-C directories
 if command -v fzf >/dev/null 2>&1; then
     eval "$(fzf --bash)"
 fi
@@ -62,8 +65,10 @@ if command -v bat >/dev/null 2>&1; then
     alias cat='bat --paging=never'
 fi
 
-# mise
-eval "$(~/.local/bin/mise activate bash)"
+# zoxide: z jumps to a remembered directory; zi selects one with fzf.
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init bash)"
+fi
 
 # Starship prompt
 eval "$(starship init bash)"
