@@ -13,7 +13,7 @@ Clone into:
 Install GNU Stow and mise first (the Bash configuration expects mise at
 `~/.local/bin/mise`). Then stow the home-directory packages:
 
-    stow -t "$HOME" bash git mise starship vscode
+    stow -t "$HOME" bash git kitty mise starship vscode
 
 Run Stow from this repository. Each package mirrors paths under `$HOME`, so
 Stow links the files into place and edits here apply to the live configuration.
@@ -46,7 +46,24 @@ For an existing installation, install just the navigation tools with:
   on commit. Keep personal identity and machine-specific settings in
   `~/.gitconfig.local`, which is included by the shared config.
 - `vscode`: editor appearance, terminal settings, and keyboard shortcuts.
+- `kitty`: terminal font, keyboard shortcuts, tab styling, window padding, and
+  the Aquarium Dark theme.
 - `keyd`: system-level keyboard remapping, installed separately below.
+
+## Kitty
+
+The Kitty configuration and Aquarium Dark theme live in
+`kitty/.config/kitty/`. Install Kitty separately. The configuration selects
+FiraCode Nerd Font, which the existing `scripts/install-vscode-deps.sh` script
+installs (that script also requires VS Code and installs its theme).
+
+To link only Kitty, run:
+
+    stow -t "$HOME" kitty
+
+Back up existing `~/.config/kitty/kitty.conf` and
+`~/.config/kitty/current-theme.conf` before linking if they are regular files.
+Backup files such as `kitty.conf.bak` are not tracked in this repository.
 
 ## Navigation and fuzzy search
 
